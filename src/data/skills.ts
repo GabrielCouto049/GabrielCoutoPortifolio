@@ -1,9 +1,6 @@
 import {
-  Code2,
   Palette,
-  Braces,
   FileCode2,
-  Atom,
   GitBranch,
   Smartphone,
   Monitor,
