@@ -7,7 +7,7 @@ import { serviceCards } from "../data/services";
 
 export default function Services() {
   return (
-    <section className="section" id="services">
+    <section className="section bg-base-100 dark:bg-black" id="services">
       <div className="container-page" data-reveal>
         <SectionHeader
           eyebrow="Vamos trabalhar juntos"

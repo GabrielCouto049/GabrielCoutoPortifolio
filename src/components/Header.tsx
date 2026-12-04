@@ -25,9 +25,9 @@ const links: {
     to: "#projects",
   },
   {
-    label: "Contato",
-    to: "#contact",
-  },
+    label: "Serviços",
+    to: "#services",
+  }
 ];
 
 export default function Header() {
