@@ -48,7 +48,7 @@ export default function Skills() {
         <div
           role="tablist"
           aria-label="Categorias de habilidades"
-          className="border-base-200 bg-base-100 grid w-full grid-cols-2 gap-1 rounded-2xl border p-1 sm:inline-flex sm:w-fit sm:max-w-full sm:flex-wrap dark:border-base-700 dark:bg-base-800"
+          className="border-base-200 bg-base-100 dark:border-base-700 dark:bg-base-800 grid w-full grid-cols-2 gap-1 rounded-2xl border p-1 sm:inline-flex sm:w-fit sm:max-w-full sm:flex-wrap"
         >
           {SKILLSETS.map((skillSet, index) => {
             const isActive = currTab === skillSet.tab;
@@ -65,9 +65,9 @@ export default function Skills() {
                 onClick={() => setCurrTab(skillSet.tab)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
                 className={twMerge(
-                  "focus-visible:outline-accent-600 w-full rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto sm:px-4 cursor-pointer dark:focus-visible:outline-accent-400",
+                  "focus-visible:outline-accent-600 dark:focus-visible:outline-accent-400 w-full cursor-pointer rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto sm:px-4",
                   isActive
-                    ? "bg-base-50 text-gradient-accent-strong shadow-sm dark:bg-base-700"
+                    ? "bg-base-50 text-gradient-accent-strong dark:bg-base-700 shadow-sm"
                     : "text-base-600 hover:bg-base-50/70 hover:text-base-900 dark:text-base-400 dark:hover:bg-base-700/70 dark:hover:text-base-100",
                 )}
               >
@@ -104,10 +104,18 @@ function SkillCard({ skill }: SkillCardProps) {
   return (
     <Card
       as="li"
-      className="group gap-icon-text flex min-h-16 min-w-0 items-center p-4 dark:border-base-700 dark:bg-base-800"
+      className="group gap-icon-text dark:border-base-700 dark:bg-base-800 flex min-h-16 min-w-0 items-center p-4"
     >
-      <span className="gradient-accent-soft text-accent-200 ring-accent-200/40 dark:ring-accent-500 group-hover:brightness-110 flex size-10 shrink-0 items-center justify-center rounded-xl ring-1 transition-all">
-        {Icon ? (
+      <span>
+        {typeof Icon === "string" ? (
+          <img
+            src={Icon}
+            alt=""
+            aria-hidden="true"
+            className="size-8 object-contain"
+            loading="lazy"
+          />
+        ) : Icon ? (
           <Icon size={20} aria-hidden="true" />
         ) : (
           <span
@@ -117,7 +125,7 @@ function SkillCard({ skill }: SkillCardProps) {
         )}
       </span>
 
-      <span className="paragraph-2 text-base-900 min-w-0 dark:text-base-100">
+      <span className="paragraph-2 text-base-900 dark:text-base-100 min-w-0">
         {skill.name}
       </span>
     </Card>
