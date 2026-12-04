@@ -8,6 +8,8 @@ import Footer from "./components/Footer";
 import { useReveal } from "./hooks/useReveal";
 import Services from "./components/Services";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import { Analytics } from "@vercel/analytics/react";
+
 
 function App() {
   useReveal();
@@ -25,6 +27,7 @@ function App() {
       </main>
       <Footer />
       <SpeedInsights />
+      <Analytics />
     </>
   );
 }
