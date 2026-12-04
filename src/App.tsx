@@ -6,6 +6,7 @@ import Projects from "./components/Projects/Projects";
 import Contacts from "./components/Contact";
 import Footer from "./components/Footer";
 import { useReveal } from "./hooks/useReveal";
+import Services from "./components/Services";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
         <About />
         <Skills />
         <Projects />
+        <Services />
         <Contacts />
       </main>
       <Footer />
