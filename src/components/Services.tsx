@@ -20,11 +20,22 @@ export default function Services() {
               <Card
                 as="li"
                 key={title}
-                className={`p-card gap-title-content flex h-full flex-col`}
+                className={`p-card gap-title-content flex h-full flex-col ${
+                  main
+                    ? "border-accent-300 bg-accent-50/50 shadow-sm dark:border-accent-600 dark:bg-accent-950/30"
+                    : ""
+                }`}
               >
-                <h3 className="subheading text-accent-700 dark:text-accent-400">
-                  {eyebrow}
-                </h3>
+                <div className="gap-2 flex flex-wrap items-center justify-between">
+                  <h3 className="subheading text-accent-700 dark:text-accent-400">
+                    {eyebrow}
+                  </h3>
+                  {main && (
+                    <span className="subheading text-accent-800 dark:text-accent-200 bg-accent-100 dark:bg-accent-900/50 w-fit rounded-full px-2.5 py-1">
+                      Mais popular
+                    </span>
+                  )}
+                </div>
 
                 <div>
                   <h2 className="heading-3 text-base-950 mb-1 dark:text-base-100">
