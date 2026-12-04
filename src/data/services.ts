@@ -13,7 +13,7 @@ export const serviceCards: serviceCard[] = [
     title: "Landing pages",
     subtitle:
       "Páginas estratégicas para apresentar ofertas e transformar visitantes em clientes.",
-    price: "Sob consulta",
+    price: 200,
     features: [
       "Design responsivo",
       "Formulários de contato",
@@ -26,7 +26,7 @@ export const serviceCards: serviceCard[] = [
     title: "Lojas virtuais",
     subtitle:
       "Plataformas de comércio eletrônico para vender produtos e gerenciar pedidos pela internet.",
-    price: "Sob consulta",
+    price: 500,
     features: [
       "Catálogo de produtos",
       "Carrinho e checkout",
@@ -38,7 +38,7 @@ export const serviceCards: serviceCard[] = [
     title: "Ferramentas on-line",
     subtitle:
       "Aplicações web que simplificam tarefas, automatizam processos e resolvem problemas.",
-    price: "Sob consulta",
+    price: 300,
     features: [
       "Interfaces interativas",
       "Processamento de dados",

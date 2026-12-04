@@ -177,6 +177,10 @@ html {
   .link {
     @apply font-base hover:text-accent-700 focus-visible:outline-accent-500 dark:hover:text-accent-400 dark:focus-visible:outline-accent-400 text-sm leading-relaxed font-medium tracking-[0.01em] underline-offset-4 transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2;
   }
+
+  .value {
+    @apply font-base text-3xl font-semibold
+  }
 }
 
 @layer utilities {

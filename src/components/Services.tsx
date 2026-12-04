@@ -1,4 +1,5 @@
 import { ArrowUpRight, Check } from "lucide-react";
+
 import Card from "./shared/Card";
 import SectionHeader from "./shared/SectionHeader";
 import Button from "./shared/Button";
@@ -20,50 +21,68 @@ export default function Services() {
               <Card
                 as="li"
                 key={title}
-                className={`p-card gap-title-content flex h-full flex-col ${
+                className={`p-card gap-title-content relative flex h-full flex-col rounded-2xl border transition-all duration-300 ${
                   main
-                    ? "border-accent-300 bg-accent-50/50 shadow-sm dark:border-accent-600 dark:bg-accent-950/30"
-                    : ""
+                    ? "border-accent-300 dark:border-accent-800 shadow-accent-500/10 dark:bg-base-950 dark:shadow-accent-400/5 bg-white shadow-lg"
+                    : "border-base-200 bg-base-50 hover:border-base-300 dark:border-base-800 dark:bg-base-950 dark:hover:border-base-700 hover:shadow-md"
                 }`}
               >
-                <div className="gap-2 flex flex-wrap items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="subheading text-accent-700 dark:text-accent-400">
                     {eyebrow}
                   </h3>
-                  {main && (
-                    <span className="subheading text-accent-800 dark:text-accent-200 bg-accent-100 dark:bg-accent-900/50 w-fit rounded-full px-2.5 py-1">
-                      Mais popular
-                    </span>
-                  )}
                 </div>
 
                 <div>
-                  <h2 className="heading-3 text-base-950 mb-1 dark:text-base-100">
+                  <h2
+                    className={`heading-3 mb-1 ${
+                      main
+                        ? "text-accent-700 dark:text-accent-400"
+                        : "text-base-950 dark:text-base-100"
+                    }`}
+                  >
                     {title}
                   </h2>
+
                   <p className="paragraph-2 text-base-600 dark:text-base-400">
                     {subtitle}
                   </p>
                 </div>
 
                 <div>
-                  <p className="subheading text-base-500 mb-2 dark:text-base-400">
+                  <p className="subheading text-base-500 dark:text-base-400 mb-2">
                     A partir de:
                   </p>
-                  <span className="heading-3 text-base-950 dark:text-base-100">
-                    {price}
+
+                  <span
+                    className={`value ${
+                      main
+                        ? "text-accent-700 dark:text-accent-400"
+                        : "text-base-950 dark:text-base-100"
+                    }`}
+                  >
+                    {typeof price === "number"
+                      ? new Intl.NumberFormat("pt-BR", {
+                          style: "currency",
+                          currency: "BRL",
+                        }).format(price)
+                      : price}
                   </span>
                 </div>
 
-                <ul className="paragraph-2 text-base-700 gap-list-item flex flex-col dark:text-base-300">
+                <ul className="paragraph-2 text-base-700 gap-list-item dark:text-base-300 flex flex-col">
                   {features.map((feature) => (
-                    <li key={feature} className="gap-icon-text flex items-start">
+                    <li
+                      key={feature}
+                      className="gap-icon-text flex items-start"
+                    >
                       <Check
                         size={16}
                         strokeWidth={2.5}
                         aria-hidden="true"
-                        className="text-accent-600 mt-0.5 shrink-0 dark:text-accent-400"
+                        className="text-accent-600 dark:text-accent-400 mt-0.5 shrink-0"
                       />
+
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -71,7 +90,7 @@ export default function Services() {
 
                 <Button
                   variant={main ? "primary" : "secondary"}
-                  text="Fazer orçamento"
+                  text="Ver mais"
                   Icon={ArrowUpRight}
                   className="mt-auto w-full"
                 />
