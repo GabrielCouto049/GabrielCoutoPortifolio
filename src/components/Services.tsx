@@ -20,11 +20,7 @@ export default function Services() {
               <Card
                 as="li"
                 key={title}
-                className={`p-card gap-grid-compact flex h-full flex-col ${
-                  main
-                    ? "border-accent-300 shadow-sm dark:border-accent-600"
-                    : ""
-                }`}
+                className={`p-card gap-title-content flex h-full flex-col`}
               >
                 <h3 className="subheading text-accent-700 dark:text-accent-400">
                   {eyebrow}
