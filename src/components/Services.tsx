@@ -1,45 +1,77 @@
+import { ArrowUpRight, Check } from "lucide-react";
 import Card from "./shared/Card";
 import SectionHeader from "./shared/SectionHeader";
-import { serviceCards } from "../data/services";
 import Button from "./shared/Button";
-import { ArrowUpRight } from "lucide-react";
+import { serviceCards } from "../data/services";
 
 export default function Services() {
   return (
-    <section className="section container-page">
-      <SectionHeader
-        eyebrow="Vamos trabalhar juntos"
-        title="Meus serviços"
-        className="mb-title-content"
-      />
+    <section className="section" id="services">
+      <div className="container-page" data-reveal>
+        <SectionHeader
+          eyebrow="Vamos trabalhar juntos"
+          title="Meus serviços"
+          className="mb-title-content"
+        />
 
-      <div className="gap-grid-default grid grid-cols-3">
-        {serviceCards.map(({ eyebrow, features, price, subtitle, title, main }, index) => (
-          <Card className={`p-card flex flex-col gap-title-content ${main && "-translate-y-6 bg-base-50 gradient-accent-strong dark:border-base-900"}`} key={index}>
-            <h3 className="subheading">{eyebrow}</h3>
-            <div>
-              <h2 className="heading-3 mb-2">{title}</h2>
-              <p className="paragraph-2 text-base-400">{subtitle}</p>
-            </div>
+        <ul className="gap-grid-default grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          {serviceCards.map(
+            ({ eyebrow, features, price, subtitle, title, main }) => (
+              <Card
+                as="li"
+                key={title}
+                className={`p-card gap-grid-compact flex h-full flex-col ${
+                  main
+                    ? "border-accent-300 shadow-sm dark:border-accent-600"
+                    : ""
+                }`}
+              >
+                <h3 className="subheading text-accent-700 dark:text-accent-400">
+                  {eyebrow}
+                </h3>
 
-            <div>
-              <p className="subheading mb-2 text-base-300">A partir de:</p>
-              <span className="heading-2">{price}</span>
-            </div>
-            <ul className="paragraph-2 flex flex-col gap-3">
-              {features.map((feature) => (
-                <li>{feature}</li>
-              ))}
-            </ul>
+                <div>
+                  <h2 className="heading-3 text-base-950 mb-1 dark:text-base-100">
+                    {title}
+                  </h2>
+                  <p className="paragraph-2 text-base-600 dark:text-base-400">
+                    {subtitle}
+                  </p>
+                </div>
 
-            <Button
-            variant={main? "primary": "secondary"}
-              text="Fazer orçamento"
-              Icon={ArrowUpRight}
-              className="w-full"
-            />
-          </Card>
-        ))}
+                <div>
+                  <p className="subheading text-base-500 mb-2 dark:text-base-400">
+                    A partir de:
+                  </p>
+                  <span className="heading-3 text-base-950 dark:text-base-100">
+                    {price}
+                  </span>
+                </div>
+
+                <ul className="paragraph-2 text-base-700 gap-list-item flex flex-col dark:text-base-300">
+                  {features.map((feature) => (
+                    <li key={feature} className="gap-icon-text flex items-start">
+                      <Check
+                        size={16}
+                        strokeWidth={2.5}
+                        aria-hidden="true"
+                        className="text-accent-600 mt-0.5 shrink-0 dark:text-accent-400"
+                      />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <Button
+                  variant={main ? "primary" : "secondary"}
+                  text="Fazer orçamento"
+                  Icon={ArrowUpRight}
+                  className="mt-auto w-full"
+                />
+              </Card>
+            ),
+          )}
+        </ul>
       </div>
     </section>
   );
