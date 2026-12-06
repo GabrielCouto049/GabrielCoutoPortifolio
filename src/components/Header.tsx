@@ -27,7 +27,7 @@ const links: {
   {
     label: "Serviços",
     to: "#services",
-  }
+  },
 ];
 
 export default function Header() {
@@ -92,14 +92,14 @@ export default function Header() {
 
   return (
     <header className="border-base-200/70 dark:border-base-700/70 bg-base-50/85 dark:bg-base-950/85 sticky top-0 z-50 border-b backdrop-blur-xl">
-      <div className="container-page flex h-16 items-center justify-between gap-actions sm:h-20">
+      <div className="container-page gap-actions flex h-16 items-center justify-between sm:h-20">
         <a
           href="#home"
-          className="focus-visible:outline-accent-600 flex min-w-0 items-center gap-icon-text rounded-sm transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 dark:focus-visible:outline-accent-400"
+          className="focus-visible:outline-accent-600 gap-icon-text dark:focus-visible:outline-accent-400 relative flex min-w-0 items-center rounded-sm transition-opacity"
           aria-label="Gabriel Couto - Início"
         >
           <CodeXml
-            className="text-accent-600 shrink-0 dark:text-accent-400"
+            className="text-accent-600 dark:text-accent-400 shrink-0"
             strokeWidth={2.5}
             aria-hidden="true"
           />
@@ -119,10 +119,14 @@ export default function Header() {
               <a
                 key={link.to}
                 className={twMerge(
-                  "focus-visible:outline-accent-600 relative border-b-2 py-1.5 font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 dark:focus-visible:outline-accent-400",
+                  "relative py-1.5 font-medium transition-colors duration-200",
+                  "after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full",
+                  "after:origin-left after:scale-x-0 after:transition-transform after:duration-300",
+                  "after:bg-accent-500 dark:after:bg-accent-400",
+                  "hover:text-accent-700 dark:hover:text-accent-300",
                   isActive
-                    ? "border-accent-500 text-accent-700 dark:border-accent-400 dark:text-accent-300"
-                    : "border-transparent text-base-700 hover:border-accent-300 hover:text-accent-700 dark:text-base-300 dark:hover:border-accent-500 dark:hover:text-accent-300",
+                    ? "text-accent-700 dark:text-accent-300 after:scale-x-100"
+                    : "text-base-700 dark:text-base-300 hover:after:scale-x-100",
                 )}
                 href={link.to}
                 aria-current={isActive ? "location" : undefined}
@@ -133,18 +137,17 @@ export default function Header() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-actions">
+        <div className="gap-actions flex shrink-0 items-center">
           <Button
             text="Baixar Currículo"
             Icon={Download}
             className="hidden sm:flex"
-            
           />
           <Button
             Icon={Sun}
             variant="secondary"
             aria-label="Alternar tema"
-            className=" md:flex"
+            className="md:flex"
             onClick={toggleDarkMode}
           />
           <Button

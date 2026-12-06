@@ -70,7 +70,9 @@ const SKILLSETS: SkillSet[] = [
       { name: "React Testing Library", icon: Database },
       { name: "Zod", icon: FileCode2 },
       { name: "React Hook Form", icon: FileCode2 },
-      { name: "Firebase", icon: FileCode2 },
+      { name: "Supabase", icon: FileCode2 },
+      { name: "Framer Motion", icon: FileCode2 },
+      { name: "Sanity CMS", icon: FileCode2 },
     ],
   },
   {
