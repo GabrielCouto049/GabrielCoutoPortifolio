@@ -56,30 +56,30 @@ html {
 
   
   /* Cores neutras */
-  --color-base-50: oklch(98.5% 0.003 330);
-  --color-base-100: oklch(96% 0.005 330);
-  --color-base-200: oklch(92% 0.007 330);
-  --color-base-300: oklch(86% 0.009 330);
-  --color-base-400: oklch(76% 0.011 330);
-  --color-base-500: oklch(65% 0.013 330);
-  --color-base-600: oklch(54% 0.014 330);
-  --color-base-700: oklch(44% 0.013 330);
-  --color-base-800: oklch(34% 0.011 330);
-  --color-base-900: oklch(25% 0.009 330);
-  --color-base-950: oklch(16% 0.008 330);
+  --color-base-50: oklch(98.5% 0.004 265);
+  --color-base-100: oklch(96% 0.006 265);
+  --color-base-200: oklch(92% 0.009 265);
+  --color-base-300: oklch(86% 0.011 265);
+  --color-base-400: oklch(76% 0.013 265);
+  --color-base-500: oklch(65% 0.015 265);
+  --color-base-600: oklch(54% 0.016 265);
+  --color-base-700: oklch(44% 0.015 265);
+  --color-base-800: oklch(34% 0.013 265);
+  --color-base-900: oklch(25% 0.011 265);
+  --color-base-950: oklch(16% 0.010 265);
   
   /* Cor de destaque */
-  --color-accent-50: oklch(97-.5% 0.018 155);
-  --color-accent-100: oklch(94.5% 0.035 155);
-  --color-accent-200: oklch(89% 0.065 155);
-  --color-accent-300: oklch(82% 0.105 155);
-  --color-accent-400: oklch(70% 0.145 155);
-  --color-accent-500: oklch(59% 0.16 155);
-  --color-accent-600: oklch(51% 0.15 155);
-  --color-accent-700: oklch(43% 0.13 155);
-  --color-accent-800: oklch(36% 0.11 155);
-  --color-accent-900: oklch(29% 0.085 155);
-  --color-accent-950: oklch(22% 0.06 155);  
+  --color-accent-50: oklch(97.5% 0.018 300);
+  --color-accent-100: oklch(94.5% 0.038 300);
+  --color-accent-200: oklch(89% 0.075 300);
+  --color-accent-300: oklch(82% 0.12 300);
+  --color-accent-400: oklch(72% 0.17 300);
+  --color-accent-500: oklch(62% 0.20 300);
+  --color-accent-600: oklch(54% 0.215 300);
+  --color-accent-700: oklch(46% 0.19 300);
+  --color-accent-800: oklch(38% 0.155 300);
+  --color-accent-900: oklch(30% 0.115 300);
+  --color-accent-950: oklch(23% 0.08 300);  
 
   /* Espaçamentos semânticos */
   --spacing-icon-text: calc(var(--spacing) * 2);
@@ -141,6 +141,36 @@ html {
 
   .section {
     @apply scroll-mt-14 py-16 sm:scroll-mt-16 sm:py-20 lg:py-24;
+  }
+
+  .hero-surface {
+    background-color: var(--color-base-50);
+    background-image:
+      radial-gradient(
+        120% 120% at 12% 0%,
+        color-mix(in oklab, var(--color-accent-300) 22%, transparent) 0%,
+        transparent 55%
+      ),
+      radial-gradient(
+        90% 90% at 100% 100%,
+        color-mix(in oklab, var(--color-accent-400) 16%, transparent) 0%,
+        transparent 60%
+      );
+  }
+
+  .dark .hero-surface {
+    background-color: var(--color-base-950);
+    background-image:
+      radial-gradient(
+        120% 120% at 12% 0%,
+        color-mix(in oklab, var(--color-accent-500) 26%, transparent) 0%,
+        transparent 55%
+      ),
+      radial-gradient(
+        90% 90% at 100% 100%,
+        color-mix(in oklab, var(--color-accent-700) 30%, transparent) 0%,
+        transparent 60%
+      );
   }
 
   .heading-1 {

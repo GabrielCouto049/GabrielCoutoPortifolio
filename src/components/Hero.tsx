@@ -4,7 +4,7 @@ import Button from "./shared/Button";
 export default function Hero() {
   return (
     <section
-      className="relative flex min-h-[calc(100svh-3.5rem)] items-center bg-[url(../assets/images/heroBackgroundLight.webp)] bg-cover bg-center bg-no-repeat py-10 sm:min-h-[calc(100svh-4rem)] sm:py-16 lg:py-20 dark:bg-[url(../assets/images/heroBackgroundDark.webp)]"
+      className="hero-surface relative flex min-h-[calc(100svh-3.5rem)] items-center py-10 sm:min-h-[calc(100svh-4rem)] sm:py-16 lg:py-20"
       id="home"
     >
       <div aria-hidden="true" />
