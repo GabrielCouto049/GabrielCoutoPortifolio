@@ -7,7 +7,7 @@ export default function Hero() {
       className="hero-surface relative flex min-h-[calc(100svh-3.5rem)] items-center py-10 sm:min-h-[calc(100svh-4rem)] sm:py-16 lg:py-20"
       id="home"
     >
-      <div aria-hidden="true" />
+      <div className="hero-grid" aria-hidden="true" />
 
       <div className="container-page relative">
         <div className="sm:gap-title-content flex max-w-3xl flex-col gap-6">
