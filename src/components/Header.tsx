@@ -87,7 +87,7 @@ export default function Header() {
   }, [menuOpen]);
 
   function toggleDarkMode() {
-    document.body.classList.toggle("dark");
+    document.documentElement.classList.toggle("dark");
   }
 
   return (
