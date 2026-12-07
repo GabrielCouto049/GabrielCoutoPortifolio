@@ -57,7 +57,7 @@ export default function Contacts() {
                     <Icon size={18} aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="heading-4">{title}</h3>
+                    <h3 className="heading-5">{title}</h3>
                     {href ? (
                       <a
                         className="link text-base-700 dark:text-base-300 wrap-break-word"

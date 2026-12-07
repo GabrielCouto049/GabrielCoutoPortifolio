@@ -1,5 +1,6 @@
 import {
   FolderKanban,
+  Handshake,
   House,
   Mail,
   UserRound,
@@ -14,6 +15,7 @@ const linkIcons: Record<string, LucideIcon> = {
   "#skills": Wrench,
   "#projects": FolderKanban,
   "#contact": Mail,
+  "#Services": Handshake,
 };
 
 interface MobileMenuProps {
