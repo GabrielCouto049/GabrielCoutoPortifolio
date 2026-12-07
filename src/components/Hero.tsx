@@ -1,5 +1,7 @@
 import { Download, Phone } from "lucide-react";
 import Button from "./shared/Button";
+import HeroLines from "./shared/graphics/HeroLines";
+import CornerMarks from "./shared/graphics/CornerMarks";
 
 export default function Hero() {
   return (
@@ -9,8 +11,16 @@ export default function Hero() {
     >
       <div className="grid-backdrop" aria-hidden="true" />
 
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 items-center justify-end overflow-hidden pr-4 md:flex lg:pr-12"
+      >
+        <HeroLines className="text-accent-600 dark:text-accent-400 w-[clamp(320px,38vw,520px)]" />
+      </div>
+
       <div className="container-page relative">
-        <div className="sm:gap-title-content flex max-w-3xl flex-col gap-6">
+        <div className="sm:gap-title-content relative flex max-w-3xl flex-col gap-6">
+          <CornerMarks className="-inset-3 hidden md:block" />
           <header>
             <h1 className="heading-1">
               Gabriel
