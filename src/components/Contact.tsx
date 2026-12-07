@@ -53,7 +53,7 @@ export default function Contacts() {
                   as="li"
                   className="gap-icon-text flex min-w-0 items-center p-4"
                 >
-                  <div className="gradient-accent-soft text-accent-200 ring-accent-200/40 dark:ring-accent-500 flex size-10 shrink-0 items-center justify-center rounded-xl">
+                  <div className="bg-accent-100 text-accent-700 ring-accent-200/40 dark:bg-accent-900 dark:text-accent-300 dark:ring-accent-500 flex size-10 shrink-0 items-center justify-center rounded-xl">
                     <Icon size={18} aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
@@ -88,7 +88,7 @@ export default function Contacts() {
               name="name"
               placeholder="Seu nome"
               required
-              className="border-base-200 bg-base-50 placeholder:text-base-400 hover:border-base-300 focus:border-accent-500 focus:bg-base-50 focus:ring-accent-200/60 dark:border-base-800 dark:bg-base-950 dark:text-base-100 dark:placeholder:text-base-500 dark:hover:border-base-600 dark:focus:border-accent-400 dark:focus:bg-base-950 dark:focus:ring-accent-900/60 rounded-xl border px-3 py-2.5 transition outline-none focus:ring-4"
+              className="border-base-200 bg-base-50 placeholder:text-base-600 hover:border-base-300 focus:border-accent-500 focus:bg-base-50 focus:ring-accent-200/60 dark:border-base-800 dark:bg-base-950 dark:text-base-100 dark:placeholder:text-base-500 dark:hover:border-base-600 dark:focus:border-accent-400 dark:focus:bg-base-950 dark:focus:ring-accent-900/60 rounded-xl border px-3 py-2.5 transition outline-none focus:ring-4"
             />
           </label>
 
@@ -99,7 +99,7 @@ export default function Contacts() {
               name="email"
               placeholder="seu@email.com"
               required
-              className="border-base-200 bg-base-50 placeholder:text-base-400 hover:border-base-300 focus:border-accent-500 focus:bg-base-50 focus:ring-accent-200/60 dark:border-base-800 dark:bg-base-950 dark:text-base-100 dark:placeholder:text-base-500 dark:hover:border-base-600 dark:focus:border-accent-400 dark:focus:bg-base-950 dark:focus:ring-accent-900/60 rounded-xl border px-3 py-2.5 transition outline-none focus:ring-4"
+              className="border-base-200 bg-base-50 placeholder:text-base-600 hover:border-base-300 focus:border-accent-500 focus:bg-base-50 focus:ring-accent-200/60 dark:border-base-800 dark:bg-base-950 dark:text-base-100 dark:placeholder:text-base-500 dark:hover:border-base-600 dark:focus:border-accent-400 dark:focus:bg-base-950 dark:focus:ring-accent-900/60 rounded-xl border px-3 py-2.5 transition outline-none focus:ring-4"
             />
           </label>
 
@@ -110,7 +110,7 @@ export default function Contacts() {
               rows={5}
               placeholder="Como posso ajudar?"
               required
-              className="border-base-200 bg-base-50 placeholder:text-base-400 hover:border-base-300 focus:border-accent-500 focus:bg-base-50 focus:ring-accent-200/60 dark:border-base-800 dark:bg-base-950 dark:text-base-100 dark:placeholder:text-base-500 dark:hover:border-base-600 dark:focus:border-accent-400 dark:focus:bg-base-950 dark:focus:ring-accent-900/60 resize-none rounded-xl border p-3 transition outline-none focus:ring-4"
+              className="border-base-200 bg-base-50 placeholder:text-base-600 hover:border-base-300 focus:border-accent-500 focus:bg-base-50 focus:ring-accent-200/60 dark:border-base-800 dark:bg-base-950 dark:text-base-100 dark:placeholder:text-base-500 dark:hover:border-base-600 dark:focus:border-accent-400 dark:focus:bg-base-950 dark:focus:ring-accent-900/60 resize-none rounded-xl border p-3 transition outline-none focus:ring-4"
             />
           </label>
 

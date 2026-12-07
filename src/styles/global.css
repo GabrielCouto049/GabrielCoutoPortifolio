@@ -30,10 +30,10 @@ html {
 
 @layer base {
   :root {
-    --gradient-accent-strong-from: var(--color-accent-500);
-    --gradient-accent-strong-to: var(--color-accent-600);
-    --gradient-accent-soft-from: var(--color-accent-400);
-    --gradient-accent-soft-to: var(--color-accent-500);
+    --gradient-accent-strong-from: var(--color-accent-600);
+    --gradient-accent-strong-to: var(--color-accent-700);
+    --gradient-accent-soft-from: var(--color-accent-500);
+    --gradient-accent-soft-to: var(--color-accent-600);
   }
 
   .dark {
@@ -174,7 +174,7 @@ html {
   }
 
   .heading-1 {
-    @apply font-heading text-[clamp(2.25rem,12vw,6rem)] leading-none font-semibold tracking-[-0.02em] text-balance;
+    @apply font-heading text-[clamp(2.25rem,12vw,6rem)] leading-[1.05] font-semibold tracking-[-0.02em] text-balance;
   }
 
   .heading-2 {
@@ -186,11 +186,11 @@ html {
   }
 
   .heading-4 {
-    @apply font-heading text-[clamp(0.95rem,1.6vw,1.125rem)] leading-tight font-medium tracking-wider;
+    @apply font-heading text-[clamp(0.95rem,1.6vw,1.125rem)] leading-tight font-medium tracking-normal;
   }
 
   .subheading {
-    @apply font-heading text-[clamp(0.65rem,1.2vw,0.75rem)] leading-none font-medium tracking-[0.08em] uppercase;
+    @apply font-heading text-[clamp(0.7rem,1.2vw,0.75rem)] leading-tight font-medium tracking-[0.08em] uppercase;
   }
 
   .paragraph-1 {
@@ -202,7 +202,7 @@ html {
   }
 
   .paragraph-3 {
-    @apply font-base text-[clamp(0.75rem,1vw,0.875rem)] leading-relaxed tracking-[0.01em] text-pretty;
+    @apply font-base text-[clamp(0.75rem,1vw,0.875rem)] leading-normal tracking-[0.01em] text-pretty;
   }
 
   .link {
@@ -210,7 +210,7 @@ html {
   }
 
   .value {
-    @apply font-base text-3xl font-semibold
+    @apply font-base text-3xl font-semibold tabular-nums;
   }
 }
 

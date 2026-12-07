@@ -52,7 +52,7 @@ export default function MobileMenu({
                   href={link.to}
                   onClick={onClose}
                   tabIndex={open ? 0 : -1}
-                  className="text-base-800 hover:gradient-accent-soft hover:text-accent-700 focus-visible:outline-accent-600 flex items-center justify-between rounded-xl px-3 py-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-base-200 dark:hover:text-accent-300 dark:focus-visible:outline-accent-400"
+                  className="text-base-800 hover:bg-accent-100 hover:text-accent-700 focus-visible:outline-accent-600 flex items-center justify-between rounded-xl px-3 py-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-base-200 dark:hover:bg-accent-900 dark:hover:text-accent-300 dark:focus-visible:outline-accent-400"
                 >
                   {link.label}
                   {Icon && (

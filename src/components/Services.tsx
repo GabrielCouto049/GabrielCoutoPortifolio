@@ -50,7 +50,7 @@ export default function Services() {
                 </div>
 
                 <div>
-                  <p className="subheading text-base-500 dark:text-base-400 mb-2">
+                  <p className="subheading text-base-600 dark:text-base-400 mb-2">
                     A partir de:
                   </p>
 

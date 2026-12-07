@@ -86,7 +86,7 @@ function ProjectCard({
             {stack.map((item) => (
               <li
                 key={item}
-                className="border-base-200 bg-base-100 text-base-800 hover:border-accent-300 hover:gradient-accent-soft hover:text-accent-700 dark:border-base-800 dark:bg-base-900 dark:text-base-300 dark:hover:border-accent-500 dark:hover:text-accent-300 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors duration-200"
+                className="border-base-200 bg-base-100 text-base-800 hover:border-accent-300 hover:bg-accent-100 hover:text-accent-700 dark:border-base-800 dark:bg-base-900 dark:text-base-300 dark:hover:border-accent-500 dark:hover:bg-accent-900 dark:hover:text-accent-300 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors duration-200"
               >
                 {item}
               </li>

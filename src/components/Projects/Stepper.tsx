@@ -47,7 +47,7 @@ export default function Stepper({
               onClick={() => setCurrPage(page)}
               className={`focus-visible:outline-accent-600 dark:focus-visible:outline-accent-400 flex size-10 items-center justify-center rounded-full border text-sm font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 lg:size-11 ${
                 isActive
-                  ? "border-accent-600 gradient-accent-strong shadow-accent-600/20 text-accent-50 dark:border-accent-400 dark:text-accent-950 shadow-md dark:shadow-black/30"
+                  ? "border-accent-600 bg-linear-to-b from-accent-600 to-accent-700 shadow-accent-600/20 text-accent-50 dark:border-accent-400 shadow-md dark:shadow-black/30"
                   : "border-base-300 bg-base-50 text-base-700 hover:border-accent-400 hover:bg-base-100 hover:text-accent-700 dark:border-base-700 dark:bg-base-900 dark:text-base-300 dark:hover:border-accent-500 dark:hover:bg-base-800 dark:hover:text-accent-300"
               } `}
             >
