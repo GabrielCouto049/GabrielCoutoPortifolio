@@ -42,6 +42,7 @@ export default function Skills() {
         <SectionHeader
           eyebrow="Minhas Ferramentas"
           title="Habilidades"
+          index="02"
           className="mb-title-content"
         />
 

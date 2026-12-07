@@ -105,6 +105,10 @@ export default function Header() {
           />
           <span className="font-heading truncate text-xl font-medium sm:text-2xl">
             GabrielCouto
+            <span
+              className="brand-dot ml-1 inline-block align-middle"
+              aria-hidden="true"
+            />
           </span>
         </a>
 

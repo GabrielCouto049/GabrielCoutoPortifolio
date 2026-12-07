@@ -35,7 +35,13 @@ export default function Footer() {
             aria-label="Gabriel Couto - Início"
           >
             <CodeXml className="text-accent-500" strokeWidth={2.5} />
-            <span className="heading-3 text-base-200">GabrielCouto</span>
+            <span className="heading-3 text-base-200">
+              GabrielCouto
+              <span
+                className="brand-dot ml-1 inline-block align-middle"
+                aria-hidden="true"
+              />
+            </span>
           </a>
 
           <p className="paragraph-3 text-base-300 max-w-[40ch]">
@@ -124,8 +130,12 @@ export default function Footer() {
       <div className="border-base-800 border-t">
         <div className="container-page flex flex-col items-center justify-between gap-actions py-5 text-center md:flex-row md:text-left">
           <p className="paragraph-3 text-base-300">
-            &copy; {new Date().getFullYear()} GabrielCouto. Alguns direitos
-            reservados.
+            &copy; {new Date().getFullYear()} GabrielCouto
+            <span
+              className="brand-dot mx-1 inline-block align-middle"
+              aria-hidden="true"
+            />
+            Alguns direitos reservados.
           </p>
 
           <p className="paragraph-3 text-base-300 flex items-center gap-1">

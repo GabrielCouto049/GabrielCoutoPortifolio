@@ -9,6 +9,7 @@ export default function About() {
           <SectionHeader
             eyebrow="Um pouco mais sobre mim"
             title="Quem sou eu?"
+            index="01"
           />
           <p className="paragraph-2 text-base-900 dark:text-base-300 max-w-[65ch]">
             Olá! Sou um desenvolvedor apaixonado por tecnologia, criação de

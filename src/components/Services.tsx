@@ -12,6 +12,7 @@ export default function Services() {
         <SectionHeader
           eyebrow="Vamos trabalhar juntos"
           title="Meus serviços"
+          index="04"
           className="mb-title-content"
         />
 

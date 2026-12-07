@@ -16,6 +16,7 @@ export default function Projects() {
         <SectionHeader
           eyebrow="Um pouco do meu trabalho"
           title="Meus projetos"
+          index="03"
           className="mb-title-content"
         />
 

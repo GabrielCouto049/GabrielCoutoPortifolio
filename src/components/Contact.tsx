@@ -14,6 +14,7 @@ export default function Contacts() {
           <SectionHeader
             eyebrow="Vamos conversar?"
             title="Contatos"
+            index="05"
             id="contact-title"
             className="mb-title-content"
           />
