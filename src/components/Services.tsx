@@ -1,6 +1,7 @@
 import { ArrowUpRight, Check } from "lucide-react";
 
 import Card from "./shared/Card";
+import CornerMarks from "./shared/graphics/CornerMarks";
 import SectionHeader from "./shared/SectionHeader";
 import Button from "./shared/Button";
 import { serviceCards } from "../data/services";
@@ -21,12 +22,13 @@ export default function Services() {
               <Card
                 as="li"
                 key={title}
-                className={`p-card gap-title-content relative flex h-full flex-col rounded-2xl border transition-all duration-300 ${
+                className={`group p-card gap-title-content relative flex h-full flex-col rounded-2xl border transition-all duration-300 ${
                   main
                     ? "border-accent-300 dark:border-accent-800 shadow-accent-500/10 dark:bg-base-950 dark:shadow-accent-400/5 bg-white shadow-lg"
                     : "border-base-200 bg-base-50 hover:border-base-300 dark:border-base-800 dark:bg-base-950 dark:hover:border-base-700 hover:shadow-md"
                 }`}
               >
+                <CornerMarks className="inset-3 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="subheading text-accent-700 dark:text-accent-400">
                     {eyebrow}

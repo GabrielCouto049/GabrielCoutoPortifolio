@@ -254,6 +254,19 @@ html {
   .value {
     @apply font-base text-3xl font-semibold tabular-nums;
   }
+
+  .technical-rule {
+    flex: 1 1 0%;
+    height: 1px;
+    opacity: 0.35;
+    background-image: repeating-linear-gradient(
+      to right,
+      currentColor 0,
+      currentColor 4px,
+      transparent 4px,
+      transparent 8px
+    );
+  }
 }
 
 @layer utilities {

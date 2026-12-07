@@ -7,6 +7,7 @@ import Contacts from "./components/Contact";
 import Footer from "./components/Footer";
 import { useReveal } from "./hooks/useReveal";
 import Services from "./components/Services";
+import TechnicalDivider from "./components/shared/graphics/TechnicalDivider";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -20,9 +21,13 @@ function App() {
       <main>
         <Hero />
         <About />
+        <TechnicalDivider />
         <Skills />
+        <TechnicalDivider />
         <Projects />
+        <TechnicalDivider />
         <Services />
+        <TechnicalDivider />
         <Contacts />
       </main>
       <Footer />

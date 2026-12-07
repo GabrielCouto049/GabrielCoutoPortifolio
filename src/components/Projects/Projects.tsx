@@ -1,5 +1,6 @@
 import { CodeXml, SquareArrowOutUpRight } from "lucide-react";
 import Card from "../shared/Card";
+import CornerMarks from "../shared/graphics/CornerMarks";
 import LinkButton from "../shared/LinkButton";
 import SectionHeader from "../shared/SectionHeader";
 import Stepper from "./Stepper";
@@ -59,8 +60,9 @@ function ProjectCard({
     <li className="h-full min-w-0">
       <Card
         as="article"
-        className="group hover:shadow-base-950/5 flex h-full flex-col overflow-hidden duration-300 hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-black/40"
+        className="group hover:shadow-base-950/5 relative flex h-full flex-col overflow-hidden duration-300 hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-black/40"
       >
+        <CornerMarks className="inset-3 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         <div className="bg-base-200 dark:bg-base-800 relative overflow-hidden">
           <img
             className="aspect-3/2 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
