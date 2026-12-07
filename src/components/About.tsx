@@ -3,14 +3,14 @@ import SectionHeader from "./shared/SectionHeader";
 
 export default function About() {
   return (
-    <section className="bg-base-100 section dark:bg-base-950" id="about">
+    <section className="bg-surface section" id="about">
       <div className="container-page grid md:grid-cols-2 gap-grid-default" data-reveal>
         <div className="gap-title-content flex w-full flex-col">
           <SectionHeader
             eyebrow="Um pouco mais sobre mim"
             title="Quem sou eu?"
           />
-          <p className="paragraph-2 text-base-900 dark:text-base-300 max-w-[65ch]">
+          <p className="paragraph-2 text-body max-w-[65ch]">
             Olá! Sou um desenvolvedor apaixonado por tecnologia, criação de
             interfaces e resolução de problemas. Tenho experiência desenvolvendo
             aplicações modernas, buscando sempre escrever código limpo,

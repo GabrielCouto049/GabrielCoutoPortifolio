@@ -37,7 +37,7 @@ export default function Skills() {
   };
 
   return (
-    <section className="section dark:bg-base-900" id="skills">
+    <section className="section bg-surface-muted" id="skills">
       <div className="container-page" data-reveal>
         <SectionHeader
           eyebrow="Minhas Ferramentas"
@@ -48,7 +48,7 @@ export default function Skills() {
         <div
           role="tablist"
           aria-label="Categorias de habilidades"
-          className="border-base-200 bg-base-100 dark:border-base-700 dark:bg-base-800 grid w-full grid-cols-2 gap-1 rounded-2xl border p-1 sm:inline-flex sm:w-fit sm:max-w-full sm:flex-wrap"
+          className="border-line bg-card-raised grid w-full grid-cols-2 gap-1 rounded-2xl border p-1 sm:inline-flex sm:w-fit sm:max-w-full sm:flex-wrap"
         >
           {SKILLSETS.map((skillSet, index) => {
             const isActive = currTab === skillSet.tab;
@@ -65,10 +65,10 @@ export default function Skills() {
                 onClick={() => setCurrTab(skillSet.tab)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
                 className={twMerge(
-                  "focus-visible:outline-accent-600 dark:focus-visible:outline-accent-400 w-full cursor-pointer rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto sm:px-4",
+                  "focus-visible:outline-brand-icon w-full cursor-pointer rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto sm:px-4",
                   isActive
-                    ? "bg-base-50 text-gradient-accent-strong dark:bg-base-700 shadow-sm"
-                    : "text-base-600 hover:bg-base-50/70 hover:text-base-900 dark:text-base-400 dark:hover:bg-base-700/70 dark:hover:text-base-100",
+                    ? "bg-card-raised text-brand shadow-sm"
+                    : "text-subtle hover:bg-hover/70 hover:text-ink",
                 )}
               >
                 {skillSet.title}
@@ -104,7 +104,7 @@ function SkillCard({ skill }: SkillCardProps) {
   return (
     <Card
       as="li"
-      className="group gap-icon-text dark:border-base-700 dark:bg-base-800 flex min-h-16 min-w-0 items-center p-4"
+      className="group gap-icon-text bg-card-raised flex min-h-16 min-w-0 items-center p-4"
     >
       <span>
         {typeof Icon === "string" ? (
@@ -125,7 +125,7 @@ function SkillCard({ skill }: SkillCardProps) {
         )}
       </span>
 
-      <span className="paragraph-2 text-base-900 dark:text-base-100 min-w-0">
+      <span className="paragraph-2 text-ink min-w-0">
         {skill.name}
       </span>
     </Card>

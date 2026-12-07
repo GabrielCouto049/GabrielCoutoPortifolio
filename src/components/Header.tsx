@@ -91,15 +91,15 @@ export default function Header() {
   }
 
   return (
-    <header className="border-base-200/70 dark:border-base-700/70 bg-base-50/85 dark:bg-base-950/85 sticky top-0 z-50 border-b backdrop-blur-xl">
+    <header className="border-line/70 bg-header/85 sticky top-0 z-50 border-b backdrop-blur-xl">
       <div className="container-page gap-actions flex h-16 items-center justify-between sm:h-20">
         <a
           href="#home"
-          className="focus-visible:outline-accent-600 gap-icon-text dark:focus-visible:outline-accent-400 relative flex min-w-0 items-center rounded-sm transition-opacity"
+          className="focus-visible:outline-brand-icon gap-icon-text relative flex min-w-0 items-center rounded-sm transition-opacity"
           aria-label="Gabriel Couto - Início"
         >
           <CodeXml
-            className="text-accent-600 dark:text-accent-400 shrink-0"
+            className="text-brand-icon shrink-0"
             strokeWidth={2.5}
             aria-hidden="true"
           />
@@ -122,11 +122,11 @@ export default function Header() {
                   "relative py-1.5 font-medium transition-colors duration-200",
                   "after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full",
                   "after:origin-left after:scale-x-0 after:transition-transform after:duration-300",
-                  "after:bg-accent-500 dark:after:bg-accent-400",
-                  "hover:text-accent-700 dark:hover:text-accent-300",
+                  "after:bg-brand-focus",
+                  "hover:text-brand",
                   isActive
-                    ? "text-accent-700 dark:text-accent-300 after:scale-x-100"
-                    : "text-base-700 dark:text-base-300 hover:after:scale-x-100",
+                    ? "text-brand after:scale-x-100"
+                    : "text-muted hover:after:scale-x-100",
                 )}
                 href={link.to}
                 aria-current={isActive ? "location" : undefined}

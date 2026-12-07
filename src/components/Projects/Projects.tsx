@@ -11,7 +11,7 @@ export default function Projects() {
   const isMobile = window.matchMedia("(max-width: 768px)").matches;
 
   return (
-    <section className="bg-base-50 section dark:bg-base-950" id="projects">
+    <section className="bg-canvas section" id="projects">
       <div className="container-page" data-reveal>
         <SectionHeader
           eyebrow="Um pouco do meu trabalho"
@@ -59,9 +59,9 @@ function ProjectCard({
     <li className="h-full min-w-0">
       <Card
         as="article"
-        className="group hover:shadow-base-950/5 flex h-full flex-col overflow-hidden duration-300 hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-black/40"
+        className="group flex h-full flex-col overflow-hidden duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-shade"
       >
-        <div className="bg-base-200 dark:bg-base-800 relative overflow-hidden">
+        <div className="bg-line relative overflow-hidden">
           <img
             className="aspect-3/2 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             src={imageURL}
@@ -75,10 +75,10 @@ function ProjectCard({
           />
         </div>
         <div className="p-card flex flex-1 flex-col">
-          <h3 className="heading-3 text-base-950 mb-heading-content dark:text-base-100">
+          <h3 className="heading-3 text-ink mb-heading-content">
             {title}
           </h3>
-          <p className="text-base-800 paragraph-2 mb-grid-default dark:text-base-300">
+          <p className="text-body paragraph-2 mb-grid-default">
             {description}
           </p>
 
@@ -86,7 +86,7 @@ function ProjectCard({
             {stack.map((item) => (
               <li
                 key={item}
-                className="border-base-200 bg-base-100 text-base-800 hover:border-accent-300 hover:gradient-accent-soft hover:text-accent-700 dark:border-base-800 dark:bg-base-900 dark:text-base-300 dark:hover:border-accent-500 dark:hover:text-accent-300 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors duration-200"
+                className="border-line bg-panel text-body hover:border-brand-line hover:bg-brand-surface hover:text-brand rounded-full border px-2.5 py-1 text-xs font-medium transition-colors duration-200"
               >
                 {item}
               </li>
@@ -109,7 +109,7 @@ function ProjectCard({
               href={githubURL}
               target="_blank"
               rel="noopener noreferrer"
-              className="dark:bg-base-800/80 dark:text-base-200 dark:border-accent-900 w-full"
+              className="w-full"
             />
           </footer>
         </div>

@@ -19,7 +19,7 @@ export default function SectionHeader({
         <span className="gradient-accent-strong size-1.5 rounded-full" />
         <span className="text-gradient-accent-strong">{eyebrow}</span>
       </p>
-      <h2 className="heading-2 text-base-950 dark:text-base-200" id={id}>
+      <h2 className="heading-2 text-ink" id={id}>
         {title}
       </h2>
     </header>
