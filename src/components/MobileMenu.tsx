@@ -15,7 +15,7 @@ const linkIcons: Record<string, LucideIcon> = {
   "#skills": Wrench,
   "#projects": FolderKanban,
   "#contact": Mail,
-  "#Services": Handshake,
+  "#services": Handshake,
 };
 
 interface MobileMenuProps {
