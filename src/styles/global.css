@@ -212,6 +212,18 @@ html {
   .value {
     @apply font-base text-3xl font-semibold tabular-nums;
   }
+
+  .brand-dot {
+    @apply gradient-accent-strong size-1.5 shrink-0 rounded-full;
+  }
+
+  .eyebrow-rule {
+    @apply gradient-accent-strong h-px w-4 shrink-0 opacity-60;
+  }
+
+  .section-index {
+    @apply font-base text-base-400 dark:text-base-600 shrink-0 text-[0.7rem] leading-none font-medium tracking-[0.12em] tabular-nums;
+  }
 }
 
 @layer utilities {
