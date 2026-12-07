@@ -173,6 +173,48 @@ html {
       );
   }
 
+  .grid-backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in oklab, var(--color-base-600) 14%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--color-base-600) 14%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(
+      110% 110% at 16% 8%,
+      black 0%,
+      transparent 58%
+    );
+    mask-image: radial-gradient(
+      110% 110% at 16% 8%,
+      black 0%,
+      transparent 58%
+    );
+  }
+
+  .dark .grid-backdrop {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in oklab, var(--color-base-400) 14%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--color-base-400) 14%, transparent) 1px,
+        transparent 1px
+      );
+  }
+
   .heading-1 {
     @apply font-heading text-[clamp(2.25rem,12vw,6rem)] leading-[1.05] font-semibold tracking-[-0.02em] text-balance;
   }
