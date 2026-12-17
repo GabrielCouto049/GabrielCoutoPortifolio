@@ -70,14 +70,6 @@ export default function Skills() {
       nextIndex = (currentIndex - 1 + SKILLSETS.length) % SKILLSETS.length;
     }
 
-    if (event.key === "Home") {
-      nextIndex = 0;
-    }
-
-    if (event.key === "End") {
-      nextIndex = SKILLSETS.length - 1;
-    }
-
     const nextTab = SKILLSETS[nextIndex];
     setCurrTab(nextTab.tab);
     document.getElementById(`skills-tab-${nextTab.tab}`)?.focus();
@@ -154,7 +146,7 @@ export default function Skills() {
               role="tabpanel"
               aria-labelledby={`skills-tab-${currTab}`}
               onScroll={updateScrollState}
-              className="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="grid grid-flow-col grid-rows-3 auto-cols-[calc((100%-1rem)/2)] gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid-rows-1 sm:auto-cols-[calc((100%-3rem)/4)] lg:auto-cols-[calc((100%-5rem)/6)]"
             >
               {currentSkills.map((skill) => (
                 <SkillCard key={skill.name} skill={skill} />
@@ -177,7 +169,7 @@ function SkillCard({ skill }: SkillCardProps) {
   return (
     <Card
       as="li"
-      className="group gap-icon-text dark:border-base-700 dark:bg-base-800 flex min-h-16 w-[calc((100%-1rem)/2)] shrink-0 snap-start flex-col items-center justify-center px-4 py-5 sm:w-[calc((100%-3rem)/4)] lg:w-[calc((100%-5rem)/6)]"
+      className="group gap-icon-text dark:border-base-700 dark:bg-base-800 flex min-h-16 snap-start flex-col items-center justify-center px-4 py-5"
     >
       <span>
         {typeof Icon === "string" ? (
