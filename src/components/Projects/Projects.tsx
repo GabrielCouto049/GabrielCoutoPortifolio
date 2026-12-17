@@ -1,11 +1,10 @@
-import { ChevronLeft, CodeXml, SquareArrowOutUpRight } from "lucide-react";
+import { CodeXml, SquareArrowOutUpRight } from "lucide-react";
 import Card from "../shared/Card";
 import LinkButton from "../shared/LinkButton";
 import SectionHeader from "../shared/SectionHeader";
 import Stepper from "./Stepper";
 import PROJECTS from "../../data/projects";
 import { useState } from "react";
-import Button from "../shared/Button";
 
 export default function Projects() {
   const [currPage, setCurrPage] = useState<number>(1);
