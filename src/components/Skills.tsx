@@ -28,9 +28,6 @@ export default function Skills() {
       nextIndex = (currentIndex - 1 + SKILLSETS.length) % SKILLSETS.length;
     }
 
-    if (event.key === "Home") nextIndex = 0;
-    if (event.key === "End") nextIndex = SKILLSETS.length - 1;
-
     const nextTab = SKILLSETS[nextIndex];
     setCurrTab(nextTab.tab);
     document.getElementById(`skills-tab-${nextTab.tab}`)?.focus();
@@ -67,7 +64,7 @@ export default function Skills() {
                 className={twMerge(
                   "focus-visible:outline-accent-600 dark:focus-visible:outline-accent-400 w-full cursor-pointer rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto sm:px-4",
                   isActive
-                    ? "bg-base-50 text-accent-700 dark:bg-base-800 dark:text-accent-300 shadow-sm"
+                    ? "bg-base-100/35 text-accent-700 dark:bg-base-900/35 dark:text-accent-300 shadow-sm"
                     : "text-base-600 hover:bg-base-50/70 hover:text-base-900 dark:text-base-400 dark:hover:bg-base-700/70 dark:hover:text-base-100",
                 )}
               >
@@ -82,7 +79,7 @@ export default function Skills() {
             id="skills-panel"
             role="tabpanel"
             aria-labelledby={`skills-tab-${currTab}`}
-            className="mt-title-content gap-grid-compact grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"
+            className="mt-title-content gap-grid-compact grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6"
           >
             {currentSkills.skills.map((skill) => (
               <SkillCard key={skill.name} skill={skill} />
@@ -104,7 +101,7 @@ function SkillCard({ skill }: SkillCardProps) {
   return (
     <Card
       as="li"
-      className="group gap-icon-text dark:border-base-700 dark:bg-base-800 flex min-h-16 min-w-0 items-center p-4"
+      className="group gap-icon-text dark:border-base-700 dark:bg-base-800 flex flex-col min-h-16 min-w-0 items-center justify-center px-4 py-5"
     >
       <span>
         {typeof Icon === "string" ? (
@@ -125,7 +122,7 @@ function SkillCard({ skill }: SkillCardProps) {
         )}
       </span>
 
-      <span className="paragraph-2 text-base-900 dark:text-base-100 min-w-0">
+      <span className="paragraph-3 text-base-800 dark:text-base-100 min-w-0">
         {skill.name}
       </span>
     </Card>

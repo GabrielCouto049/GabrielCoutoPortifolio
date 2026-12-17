@@ -262,11 +262,11 @@ html {
   }
 
   .heading-1 {
-    @apply font-heading text-[clamp(2.25rem,12vw,6rem)] leading-[1.05] font-semibold tracking-[-0.02em] text-balance;
+    @apply font-heading text-[clamp(3.2rem,12vw,6rem)] leading-[1.05] font-semibold tracking-[-0.02em] text-balance;
   }
 
   .heading-2 {
-    @apply font-heading text-[clamp(1.75rem,4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.01em] text-balance;
+    @apply font-heading text-[clamp(1.5rem,4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.01em] text-balance;
   }
 
   .heading-3 {

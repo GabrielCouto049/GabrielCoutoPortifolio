@@ -7,15 +7,13 @@ export default function Stepper({
   numOfProjects,
   setCurrPage,
   className = "",
-  isMobile,
 }: {
   numOfProjects: number;
   currPage: number;
   setCurrPage: React.Dispatch<React.SetStateAction<number>>;
   className?: string;
-  isMobile: boolean;
 }) {
-  const numOfPages = Math.ceil(numOfProjects / (isMobile ? 3 : 6));
+  const numOfPages = Math.ceil(numOfProjects / 3);
 
   if (numOfPages <= 1) return null;
 

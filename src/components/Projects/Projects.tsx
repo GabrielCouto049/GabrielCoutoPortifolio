@@ -1,10 +1,11 @@
-import { CodeXml, SquareArrowOutUpRight } from "lucide-react";
+import { ChevronLeft, CodeXml, SquareArrowOutUpRight } from "lucide-react";
 import Card from "../shared/Card";
 import LinkButton from "../shared/LinkButton";
 import SectionHeader from "../shared/SectionHeader";
 import Stepper from "./Stepper";
 import PROJECTS from "../../data/projects";
 import { useState } from "react";
+import Button from "../shared/Button";
 
 export default function Projects() {
   const [currPage, setCurrPage] = useState<number>(1);
@@ -21,20 +22,30 @@ export default function Projects() {
 
         <ul className="gap-grid-default grid sm:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.slice(
-            (isMobile ? 3 : 6) * (currPage - 1),
-            (isMobile ? 3 : 6) * currPage,
+            (isMobile ? 1 : 3) * (currPage - 1),
+            (isMobile ? 1 : 3) * currPage,
           ).map((project) => (
             <ProjectCard key={project.id} {...project} />
           ))}
         </ul>
 
-        <Stepper
-          isMobile={isMobile}
-          className="mt-title-content"
-          numOfProjects={PROJECTS.length}
-          currPage={currPage}
-          setCurrPage={setCurrPage}
-        />
+        {isMobile ? (
+          <div className="mt-card flex items-center justify-center gap-1">
+            {PROJECTS.map((project) => (
+              <button
+                onClick={() => setCurrPage(project.id)}
+                className={`size-2 rounded-full ${currPage === project.id ? "bg-accent-500 w-5" : "bg-neutral-200"}`}
+              ></button>
+            ))}
+          </div>
+        ) : (
+          <Stepper
+            className="mt-title-content"
+            numOfProjects={PROJECTS.length}
+            currPage={currPage}
+            setCurrPage={setCurrPage}
+          />
+        )}
       </div>
     </section>
   );
