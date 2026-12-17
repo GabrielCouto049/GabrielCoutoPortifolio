@@ -50,3 +50,23 @@ Corrigir o carrossel da seção de habilidades, que estava com comportamento que
 
 ### Commit adicional
 - `600bba8` - `Ajusta carrossel para 6 cards em 3 linhas no mobile`
+
+---
+
+## Atualização: scroll com o dedo nos cards de projeto (mobile)
+
+- Transformada a lista de projetos em um carrossel horizontal com scroll nativo por toque no mobile (`overflow-x-auto`, `snap-x`, `scroll-smooth`).
+- Cada card ocupa 100% da largura visível, permitindo deslizar entre projetos com o dedo.
+- Os indicadores (dots) agora acompanham o card visível durante o scroll e também navegam para o projeto correspondente ao toque.
+- `matchMedia` passou a ser reativo a redimensionamento, com reset de página ao alternar entre mobile/desktop.
+- No desktop, a paginação com `Stepper` e o grid (2/3 colunas) foram mantidos.
+
+### Arquivo alterado
+- `src/components/Projects/Projects.tsx`
+
+### Validação
+- `npm run lint` executado com sucesso.
+- `npm run build` executado com sucesso.
+
+### Commit adicional
+- `a7d93d1` - `Adiciona scroll por toque nos projetos no mobile`
