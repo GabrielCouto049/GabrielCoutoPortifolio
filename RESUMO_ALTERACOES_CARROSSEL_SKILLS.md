@@ -35,3 +35,18 @@ Corrigir o carrossel da seção de habilidades, que estava com comportamento que
 ## Commits/push realizados
 - `fd61abf` - `WIP: inicia ajustes no carrossel de skills`
 - `724651f` - `Corrige carrossel de skills com scroll responsivo`
+
+---
+
+## Atualização: layout mobile com 6 cards em 3 linhas
+
+- Ajustado o carrossel no mobile para exibir 6 cards por "página", organizados em **2 colunas x 3 linhas**.
+- Mantido o comportamento de rolagem horizontal entre páginas.
+- Em `sm` e acima, o carrossel continua com uma única linha (4 cards em `sm`, 6 em `lg`).
+
+### Validação adicional
+- `npm run lint` executado com sucesso.
+- `npm run build` executado com sucesso.
+
+### Commit adicional
+- `600bba8` - `Ajusta carrossel para 6 cards em 3 linhas no mobile`
