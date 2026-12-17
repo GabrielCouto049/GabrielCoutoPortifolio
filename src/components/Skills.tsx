@@ -3,11 +3,22 @@ import { twMerge } from "tailwind-merge";
 import Card from "./shared/Card";
 import SectionHeader from "./shared/SectionHeader";
 import { SKILLSETS, type Skill, type Tab } from "../data/skills";
+import { ChevronLeft, ChevronRight, ChevronsRightLeft } from "lucide-react";
 
 export default function Skills() {
   const [currTab, setCurrTab] = useState<Tab>("frontEnd");
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-  const currentSkills = SKILLSETS.find((skillSet) => skillSet.tab === currTab);
+  const visibleCardsQtt = 6;
+
+  const currentSkills = SKILLSETS.find(
+    (skillSet) => skillSet.tab === currTab,
+  )?.skills;
+
+  const visibleCards = currentSkills && [
+    ...currentSkills.slice(currentIndex, visibleCardsQtt+1),
+    ...currentSkills.slice(0, currentIndex-1),
+  ];
 
   const handleTabKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
@@ -33,6 +44,14 @@ export default function Skills() {
     document.getElementById(`skills-tab-${nextTab.tab}`)?.focus();
   };
 
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev + 1) % visibleCardsQtt);
+  };
+
+  const handlePrevious = () => {
+    setCurrentIndex((prev) => (prev - 1 + visibleCardsQtt) % visibleCardsQtt);
+  };
+
   return (
     <section className="section dark:bg-base-900" id="skills">
       <div className="container-page" data-reveal>
@@ -45,7 +64,7 @@ export default function Skills() {
         <div
           role="tablist"
           aria-label="Categorias de habilidades"
-          className="border-base-200 bg-base-100 dark:border-base-700 dark:bg-base-800 grid w-full grid-cols-2 gap-1 rounded-2xl border p-1 sm:inline-flex sm:w-fit sm:max-w-full sm:flex-wrap"
+          className="border-base-200 bg-base-100 dark:border-base-700 dark:bg-base-800 grid w-full grid-cols-2 gap-1 rounded-2xl border p-1 sm:inline-flex sm:w-fit sm:max-w-full sm:flex-wrap sm:rounded-full"
         >
           {SKILLSETS.map((skillSet, index) => {
             const isActive = currTab === skillSet.tab;
@@ -62,9 +81,9 @@ export default function Skills() {
                 onClick={() => setCurrTab(skillSet.tab)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
                 className={twMerge(
-                  "focus-visible:outline-accent-600 dark:focus-visible:outline-accent-400 w-full cursor-pointer rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto sm:px-4",
+                  "focus-visible:outline-accent-600 dark:focus-visible:outline-accent-400 w-full cursor-pointer rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto sm:rounded-full sm:px-4",
                   isActive
-                    ? "bg-base-100/35 text-accent-700 dark:bg-base-900/35 dark:text-accent-300 shadow-sm"
+                    ? "bg-base-50 text-accent-700 dark:bg-base-900 dark:text-accent-200 shadow-sm"
                     : "text-base-600 hover:bg-base-50/70 hover:text-base-900 dark:text-base-400 dark:hover:bg-base-700/70 dark:hover:text-base-100",
                 )}
               >
@@ -74,17 +93,44 @@ export default function Skills() {
           })}
         </div>
 
-        {currentSkills && (
-          <ul
-            id="skills-panel"
-            role="tabpanel"
-            aria-labelledby={`skills-tab-${currTab}`}
-            className="mt-title-content gap-grid-compact grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6"
-          >
-            {currentSkills.skills.map((skill) => (
-              <SkillCard key={skill.name} skill={skill} />
-            ))}
-          </ul>
+        {visibleCards && (
+          <div className="mt-title-content">
+            <div className="mb-4 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={handlePrevious}
+                aria-label="Tecnologia anterior"
+                className="disabled:opacity-30"
+              >
+                <ChevronLeft />
+              </button>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Próxima tecnologia"
+                className="disabled:opacity-30"
+              >
+                <ChevronRight />
+              </button>
+            </div>
+
+            <div className="overflow-hidden">
+              <ul
+                id="skills-panel"
+                role="tabpanel"
+                aria-labelledby={`skills-tab-${currTab}`}
+                className="flex gap-4 transition-transform duration-300 ease-in-out"
+                style={{
+                  transform: `translateX(calc(${currentIndex} * (-100% / ${visibleCardsQtt}) - ${currentIndex} * (1rem / 6)))`,
+                }}
+              >
+                {visibleCards.map((skill) => (
+                  <SkillCard key={skill.name} skill={skill} />
+                ))}
+              </ul>
+            </div>
+          </div>
         )}
       </div>
     </section>
@@ -101,7 +147,7 @@ function SkillCard({ skill }: SkillCardProps) {
   return (
     <Card
       as="li"
-      className="group gap-icon-text dark:border-base-700 dark:bg-base-800 flex flex-col min-h-16 min-w-0 items-center justify-center px-4 py-5"
+      className="group gap-icon-text dark:border-base-700 dark:bg-base-800 flex min-h-16 w-[calc((100%-5rem)/6)] shrink-0 flex-col items-center justify-center px-4 py-5"
     >
       <span>
         {typeof Icon === "string" ? (
