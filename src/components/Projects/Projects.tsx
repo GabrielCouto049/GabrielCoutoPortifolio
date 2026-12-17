@@ -1,14 +1,64 @@
+import { useEffect, useRef, useState } from "react";
 import { CodeXml, SquareArrowOutUpRight } from "lucide-react";
+import { twMerge } from "tailwind-merge";
 import Card from "../shared/Card";
 import LinkButton from "../shared/LinkButton";
 import SectionHeader from "../shared/SectionHeader";
 import Stepper from "./Stepper";
 import PROJECTS from "../../data/projects";
-import { useState } from "react";
 
 export default function Projects() {
   const [currPage, setCurrPage] = useState<number>(1);
-  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  const [activeProject, setActiveProject] = useState<number>(1);
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia("(max-width: 768px)").matches,
+  );
+  const trackRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 768px)");
+    const handleChange = (event: MediaQueryListEvent) => {
+      setIsMobile(event.matches);
+      setCurrPage(1);
+      setActiveProject(1);
+    };
+
+    query.addEventListener("change", handleChange);
+    return () => query.removeEventListener("change", handleChange);
+  }, []);
+
+  useEffect(() => {
+    trackRef.current?.scrollTo({ left: 0, behavior: "auto" });
+  }, [isMobile]);
+
+  const handleScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const closest = Array.from(track.children).reduce(
+      (closest, child, index) => {
+        const distance = Math.abs(
+          (child as HTMLElement).offsetLeft - track.scrollLeft,
+        );
+        return distance < closest.distance ? { index, distance } : closest;
+      },
+      { index: 0, distance: Number.POSITIVE_INFINITY },
+    );
+
+    setActiveProject(closest.index + 1);
+  };
+
+  const goToProject = (index: number) => {
+    const track = trackRef.current;
+    const card = track?.children[index] as HTMLElement | undefined;
+    if (!track || !card) return;
+
+    track.scrollTo({ left: card.offsetLeft, behavior: "smooth" });
+  };
+
+  const visibleProjects = isMobile
+    ? PROJECTS
+    : PROJECTS.slice(3 * (currPage - 1), 3 * currPage);
 
   return (
     <section className="bg-base-50 section dark:bg-base-950" id="projects">
@@ -19,24 +69,42 @@ export default function Projects() {
           className="mb-title-content"
         />
 
-        <ul className="gap-grid-default grid sm:grid-cols-2 lg:grid-cols-3">
-          {PROJECTS.slice(
-            (isMobile ? 1 : 3) * (currPage - 1),
-            (isMobile ? 1 : 3) * currPage,
-          ).map((project) => (
-            <ProjectCard key={project.id} {...project} />
+        <ul
+          ref={trackRef}
+          onScroll={isMobile ? handleScroll : undefined}
+          className={twMerge(
+            "relative gap-grid-default",
+            isMobile
+              ? "flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              : "grid sm:grid-cols-2 lg:grid-cols-3",
+          )}
+        >
+          {visibleProjects.map((project) => (
+            <ProjectCard key={project.id} {...project} isMobile={isMobile} />
           ))}
         </ul>
 
         {isMobile ? (
-          <div className="mt-card flex items-center justify-center gap-1">
-            {PROJECTS.map((project) => (
+          <nav
+            aria-label="Projetos"
+            className="mt-card flex items-center justify-center gap-1"
+          >
+            {PROJECTS.map((project, index) => (
               <button
-                onClick={() => setCurrPage(project.id)}
-                className={`size-2 rounded-full ${currPage === project.id ? "bg-accent-500 w-5" : "bg-neutral-200"}`}
-              ></button>
+                key={project.id}
+                type="button"
+                onClick={() => goToProject(index)}
+                aria-label={`Ir para o projeto ${project.title}`}
+                aria-current={activeProject === index + 1 ? "true" : undefined}
+                className={twMerge(
+                  "focus-visible:outline-accent-600 dark:focus-visible:outline-accent-400 h-2 cursor-pointer rounded-full transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2",
+                  activeProject === index + 1
+                    ? "bg-accent-500 w-5"
+                    : "bg-base-300 hover:bg-base-400 dark:bg-base-700 dark:hover:bg-base-600 w-2",
+                )}
+              />
             ))}
-          </div>
+          </nav>
         ) : (
           <Stepper
             className="mt-title-content"
@@ -57,6 +125,7 @@ function ProjectCard({
   description,
   githubURL,
   title,
+  isMobile = false,
 }: {
   imageURL: string;
   title: string;
@@ -64,9 +133,15 @@ function ProjectCard({
   description: string;
   demoURL: string;
   githubURL: string;
+  isMobile?: boolean;
 }) {
   return (
-    <li className="h-full min-w-0">
+    <li
+      className={twMerge(
+        "h-full min-w-0",
+        isMobile && "w-full shrink-0 snap-start",
+      )}
+    >
       <Card
         as="article"
         className="group hover:shadow-base-950/5 flex h-full flex-col overflow-hidden duration-300 hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-black/40"
