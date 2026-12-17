@@ -146,7 +146,7 @@ export default function Skills() {
               role="tabpanel"
               aria-labelledby={`skills-tab-${currTab}`}
               onScroll={updateScrollState}
-              className="grid grid-flow-col grid-rows-3 auto-cols-[calc((100%-1rem)/2)] gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid-rows-1 sm:auto-cols-[calc((100%-3rem)/4)] lg:auto-cols-[calc((100%-5rem)/6)]"
+              className="grid grid-flow-col grid-rows-3 auto-cols-[calc((100%-1rem)/2)] gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-1 scrollbar-none [&::-webkit-scrollbar]:hidden sm:grid-rows-1 sm:auto-cols-[calc((100%-3rem)/4)] lg:auto-cols-[calc((100%-5rem)/6)]"
             >
               {currentSkills.map((skill) => (
                 <SkillCard key={skill.name} skill={skill} />
