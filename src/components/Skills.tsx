@@ -1,24 +1,55 @@
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import Card from "./shared/Card";
 import SectionHeader from "./shared/SectionHeader";
 import { SKILLSETS, type Skill, type Tab } from "../data/skills";
-import { ChevronLeft, ChevronRight, ChevronsRightLeft } from "lucide-react";
 
 export default function Skills() {
   const [currTab, setCurrTab] = useState<Tab>("frontEnd");
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const trackRef = useRef<HTMLUListElement>(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(false);
 
-  const visibleCardsQtt = 6;
+  const currentSkills =
+    SKILLSETS.find((skillSet) => skillSet.tab === currTab)?.skills ?? [];
 
-  const currentSkills = SKILLSETS.find(
-    (skillSet) => skillSet.tab === currTab,
-  )?.skills;
+  const updateScrollState = () => {
+    const track = trackRef.current;
+    if (!track) return;
 
-  const visibleCards = currentSkills && [
-    ...currentSkills.slice(currentIndex, visibleCardsQtt+1),
-    ...currentSkills.slice(0, currentIndex-1),
-  ];
+    const maxScrollLeft = track.scrollWidth - track.clientWidth;
+    setCanPrev(track.scrollLeft > 1);
+    setCanNext(track.scrollLeft < maxScrollLeft - 1);
+  };
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const sync = () => {
+      const maxScrollLeft = track.scrollWidth - track.clientWidth;
+      setCanPrev(track.scrollLeft > 1);
+      setCanNext(track.scrollLeft < maxScrollLeft - 1);
+    };
+
+    track.scrollTo({ left: 0, behavior: "auto" });
+    sync();
+
+    window.addEventListener("resize", sync);
+    return () => window.removeEventListener("resize", sync);
+  }, [currTab]);
+
+  const scrollByPage = (direction: "prev" | "next") => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const amount = track.clientWidth;
+    track.scrollBy({
+      left: direction === "next" ? amount : -amount,
+      behavior: "smooth",
+    });
+  };
 
   const handleTabKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
@@ -39,17 +70,17 @@ export default function Skills() {
       nextIndex = (currentIndex - 1 + SKILLSETS.length) % SKILLSETS.length;
     }
 
+    if (event.key === "Home") {
+      nextIndex = 0;
+    }
+
+    if (event.key === "End") {
+      nextIndex = SKILLSETS.length - 1;
+    }
+
     const nextTab = SKILLSETS[nextIndex];
     setCurrTab(nextTab.tab);
     document.getElementById(`skills-tab-${nextTab.tab}`)?.focus();
-  };
-
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % visibleCardsQtt);
-  };
-
-  const handlePrevious = () => {
-    setCurrentIndex((prev) => (prev - 1 + visibleCardsQtt) % visibleCardsQtt);
   };
 
   return (
@@ -93,45 +124,44 @@ export default function Skills() {
           })}
         </div>
 
-        {visibleCards && (
-          <div className="mt-title-content">
-            <div className="mb-4 flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={handlePrevious}
-                aria-label="Tecnologia anterior"
-                className="disabled:opacity-30"
-              >
-                <ChevronLeft />
-              </button>
+        <div className="mt-title-content">
+          <div className="mb-4 flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => scrollByPage("prev")}
+              aria-label="Tecnologias anteriores"
+              disabled={!canPrev}
+              className="text-base-700 hover:bg-base-100 hover:text-base-950 dark:text-base-300 dark:hover:bg-base-800 dark:hover:text-base-50 focus-visible:outline-accent-600 dark:focus-visible:outline-accent-400 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-base-200 bg-base-50 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-base-700 dark:bg-base-900"
+            >
+              <ChevronLeft size={20} aria-hidden="true" />
+            </button>
 
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Próxima tecnologia"
-                className="disabled:opacity-30"
-              >
-                <ChevronRight />
-              </button>
-            </div>
-
-            <div className="overflow-hidden">
-              <ul
-                id="skills-panel"
-                role="tabpanel"
-                aria-labelledby={`skills-tab-${currTab}`}
-                className="flex gap-4 transition-transform duration-300 ease-in-out"
-                style={{
-                  transform: `translateX(calc(${currentIndex} * (-100% / ${visibleCardsQtt}) - ${currentIndex} * (1rem / 6)))`,
-                }}
-              >
-                {visibleCards.map((skill) => (
-                  <SkillCard key={skill.name} skill={skill} />
-                ))}
-              </ul>
-            </div>
+            <button
+              type="button"
+              onClick={() => scrollByPage("next")}
+              aria-label="Próximas tecnologias"
+              disabled={!canNext}
+              className="text-base-700 hover:bg-base-100 hover:text-base-950 dark:text-base-300 dark:hover:bg-base-800 dark:hover:text-base-50 focus-visible:outline-accent-600 dark:focus-visible:outline-accent-400 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-base-200 bg-base-50 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-base-700 dark:bg-base-900"
+            >
+              <ChevronRight size={20} aria-hidden="true" />
+            </button>
           </div>
-        )}
+
+          <div className="overflow-hidden">
+            <ul
+              ref={trackRef}
+              id="skills-panel"
+              role="tabpanel"
+              aria-labelledby={`skills-tab-${currTab}`}
+              onScroll={updateScrollState}
+              className="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {currentSkills.map((skill) => (
+                <SkillCard key={skill.name} skill={skill} />
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -147,7 +177,7 @@ function SkillCard({ skill }: SkillCardProps) {
   return (
     <Card
       as="li"
-      className="group gap-icon-text dark:border-base-700 dark:bg-base-800 flex min-h-16 w-[calc((100%-5rem)/6)] shrink-0 flex-col items-center justify-center px-4 py-5"
+      className="group gap-icon-text dark:border-base-700 dark:bg-base-800 flex min-h-16 w-[calc((100%-1rem)/2)] shrink-0 snap-start flex-col items-center justify-center px-4 py-5 sm:w-[calc((100%-3rem)/4)] lg:w-[calc((100%-5rem)/6)]"
     >
       <span>
         {typeof Icon === "string" ? (
@@ -168,7 +198,7 @@ function SkillCard({ skill }: SkillCardProps) {
         )}
       </span>
 
-      <span className="paragraph-3 text-base-800 dark:text-base-100 min-w-0">
+      <span className="paragraph-3 text-base-800 dark:text-base-100 min-w-0 text-center">
         {skill.name}
       </span>
     </Card>
